@@ -1,4 +1,5 @@
 import { Editor, Plugin } from 'obsidian';
+import { applyHighlightIcons } from './highlight-icons';
 import { iconIdFor, registerColorIcons } from './icons';
 
 export default class ToggleColorTagsPlugin extends Plugin {
@@ -13,6 +14,7 @@ export default class ToggleColorTagsPlugin extends Plugin {
 		];
 
 		registerColorIcons(colors);
+		this.register(applyHighlightIcons(this.app));
 
 		colors.forEach(({ name, class: className }) => {
 			this.addCommand({

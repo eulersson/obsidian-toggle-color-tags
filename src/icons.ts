@@ -15,11 +15,13 @@ export function iconIdFor(className: string): string {
 	return `${ICON_PREFIX}-${className}`;
 }
 
+/** A filled ball; `fill` is any CSS color, a `var(...)` included. */
+export function ballIcon(fill: string): string {
+	return `<circle cx="50" cy="50" r="34" stroke-width="8" style="fill: ${fill}; stroke: ${fill}" />`;
+}
+
 export function registerColorIcons(colors: { class: string; color: string }[]): void {
 	colors.forEach(({ class: className, color }) => {
-		addIcon(
-			iconIdFor(className),
-			`<circle cx="50" cy="50" r="34" fill="${color}" stroke="${color}" stroke-width="8" />`,
-		);
+		addIcon(iconIdFor(className), ballIcon(color));
 	});
 }
